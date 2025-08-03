@@ -1,50 +1,10 @@
-<!-- <app-toolbar text="Doctor {{doctorId}}">
-  <app-toolbar-link text="View patients" icon="users" [routerLink]="['patients']">
-  </app-toolbar-link>
-  <app-toolbar-button text="Refresh" icon="refresh" (click)="refresh()"></app-toolbar-button>
-</app-toolbar>
-<br><br><br>
 
-<div class="sidebar-layout-bottom-row p-3 container-fluid">
-  <div class="row">
-    <div class="col-xl-6 col-sm-12">
-      <div class="card">
-        <div class="card-body">
-          <h5 class="card-title">Details</h5>
-          <table *ngIf="doctorRecordObs | async as record">
-            <span>
-              <tr>
-                <td class="labels"><strong>Doctor ID</strong></td>
-                <td>{{doctorId}}</td>
-              </tr>
-              <tr>
-                <td class="labels"><strong>First Name</strong></td>
-                <td>{{record.firstName}}</td>
-              </tr>
-              <tr>
-                <td class="labels"><strong>Last Name</strong></td>
-                <td>{{record.lastName}}</td>
-              </tr>
-              <tr>
-                <td class="labels"><strong>Speciality</strong></td>
-                <td>{{record.speciality}}</td>
-              </tr>
-            </span>
-          </table>
-          <div *ngIf="doctorRecordObs === undefined">
-            <p>You are not authorized to view doctor details.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div> -->
 
 <app-toolbar text="Doctor {{doctorId}}">
 
   <div style="break-before: always;">
-    <app-toolbar-link text="View patients" icon="users" [routerLink]="['patients']"></app-toolbar-link>
-    <div style="margin-top: 10px;"></div>
+<!--    <app-toolbar-link text="View patients" icon="users" [routerLink]="['patients']"></app-toolbar-link>-->
+<!--    <div style="margin-top: 10px;"></div>-->
     <app-toolbar-button text="Refresh" icon="refresh" (click)="refresh()"></app-toolbar-button>
   </div>
 </app-toolbar>
@@ -54,7 +14,7 @@
     <i class="fa fa-spinner fa-spin"></i> Loading doctor data...
   </div>
 
-  <div *ngIf="doctorRecordObs | async as record; else noData">
+  <div class="doctor-details-card" *ngIf="doctorRecordObs | async as record; else noData">
     <div class="doctor-header">
       <h1>Doctor {{doctorId}}</h1>
     </div>
@@ -97,3 +57,14 @@
     </div>
   </ng-template>
 </div>
+<style>
+  .doctor-details-card{
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .doctor-details-card:hover{
+    box-shadow: 0px 0 8px 10px #88888830;
+    transition: .5s;
+  }
+</style>

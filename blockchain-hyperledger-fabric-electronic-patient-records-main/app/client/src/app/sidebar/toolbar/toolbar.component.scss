@@ -2,7 +2,7 @@
 
 // .toolbar {
 //   // toolbar never scrolls with the body and sit right at the top below the navbar
-  
+
 //   display: flex;
 //   padding: 1rem;
 
@@ -26,8 +26,11 @@
   align-items: center;
   gap: 1rem;
   padding: 5px;
-  background: var(--toolbar-bg, #fff);
+  background: var(--toolbar-bg, #ffffff6b);
   border-bottom: 1px solid var(--toolbar-border, #e0e0e0);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0px 0 8px 10px #88888830;
 
   @media print {
     display: none;

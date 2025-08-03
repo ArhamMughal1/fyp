@@ -6,49 +6,51 @@
 <div class="sidebar-layout-bottom-row p-3 container-fluid">
   <div class="row">
     <div class="offset-xl-3 col-xl-6 col-sm-8">
+      <!-- ✅ Rounded card -->
       <div class="card">
         <div class="card-body">
           <p>Please fill out patient details. All fields are required.</p>
-          <form #registerPatient="ngForm" (ngSubmit)="save()" class="form-horizontal form-standard" [formGroup]="form">
+          <form #registerPatient="ngForm" (ngSubmit)="save()" class="form-horizontal form-styling form-standard" [formGroup]="form">
             <fieldset class="mb-3">
               <ng-container *ngIf="isPatient() || isNew()">
                 <div class="form-group">
                   <label for="firstName">First name</label>
                   <input type="text" class="form-control" name="firstName" formControlName="firstName"
-                    placeholder="Enter your first name.">
+                         placeholder="Enter your first name.">
                 </div>
                 <div class="form-group">
                   <label for="lastName">Last name</label>
                   <input type="text" class="form-control" name="firstName" formControlName="lastName"
-                    placeholder="Enter your first name.">
+                         placeholder="Enter your first name.">
                 </div>
                 <div class="form-group">
                   <label for="address">Address</label>
                   <textarea class="form-control" name="address" formControlName="address"
-                    placeholder="Enter your address."></textarea>
+                            placeholder="Enter your address."></textarea>
                 </div>
                 <div class="form-group">
                   <label for="age">Age</label>
                   <input type="number" class="form-control" name="age" formControlName="age"
-                    placeholder="Enter your age.">
+                         placeholder="Enter your age.">
                 </div>
                 <div *ngIf="isNew()" class="form-group">
                   <label for="bloodGroup">Blood group</label>
                   <ng-select name="bloodGroup" formControlName="bloodGroup"
-                    placeholder="Select your blood group." [items]="bloodGroupTypes" bindLabel="name" bindValue="id">
+                             placeholder="Select your blood group." [items]="bloodGroupTypes" bindLabel="name" bindValue="id">
                   </ng-select>
                 </div>
                 <div class="form-group">
                   <label for="phoneNumber">Contact number</label>
                   <input type="text" class="form-control" name="phoneNumber" formControlName="phoneNumber"
-                    placeholder="Enter your contact number.">
+                         placeholder="Enter your contact number.">
                 </div>
                 <div class="form-group">
                   <label for="emergPhoneNumber">Emergency contact number</label>
                   <input type="text" class="form-control" name="emergPhoneNumber" formControlName="emergPhoneNumber"
-                    placeholder="Enter your emergency contact number.">
+                         placeholder="Enter your emergency contact number.">
                 </div>
               </ng-container>
+
               <ng-container *ngIf="isDoctor() && !isNew()">
                 <div class="form-group">
                   <label for="allergies">Allergies</label>
@@ -76,20 +78,23 @@
                          placeholder="Enter follow up duration.">
                 </div>
               </ng-container>
+
               <div *ngIf="newPatientData">
                 <p class="alert alert-success">New patient's credentials: {{newPatientData.id}} - {{newPatientData.password}}</p>
               </div>
+
               <div class="form-group form-buttons">
                 <ng-container *ngIf="!newPatientData">
                   <button class="btn btn-primary mr-2" type="submit" [disabled]="registerPatient.invalid">Save</button>
                   <a [routerLink]="[isNew() ? '/admin/' + getAdminUsername() : '/patient/' + patientId]"
-                    class="btn btn-secondary">
+                     class="btn btn-secondary">
                     Cancel
                   </a>
                 </ng-container>
-                  <button *ngIf="newPatientData" class="btn btn-secondary" type="button" (click)="reset()">OK</button>
-                  <!--<button class="btn btn-danger" type="button" (click)="findInvalidControls()">TEST</button>-->
+                <button *ngIf="newPatientData" class="btn btn-secondary" type="button" (click)="reset()">OK</button>
+                <!--<button class="btn btn-danger" type="button" (click)="findInvalidControls()">TEST</button>-->
               </div>
+
               <div *ngIf="error">
                 <p class="alert alert-danger">{{error.message}}</p>
               </div>
@@ -112,10 +117,6 @@
   </div>
   <div class="modal-body">
     <p>Enter password for authentication</p>
-    <!--<div class="form-group">
-      <input type="password" name="password" class="form-control rounded-1" required
-             [(ngModel)]="pwd">
-    </div>-->
   </div>
   <div class="modal-footer">
     <button type="button" id="patientPwd" class="btn btn-danger" (click)="close('Confirm password')">
@@ -124,3 +125,12 @@
     <button type="button" class="btn btn-outline-dark" (click)="dismiss('Cancel click')">Cancel</button>
   </div>
 </ng-template>
+<style>
+  .card{
+    border-radius: 16px;
+  }
+  .card:hover{
+    box-shadow: 0px 0 8px 10px #88888830;
+    transition: .5s;
+  }
+</style>

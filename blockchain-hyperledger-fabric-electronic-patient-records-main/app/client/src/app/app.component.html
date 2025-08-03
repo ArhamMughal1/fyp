@@ -1,82 +1,49 @@
-<!-- <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <a class="navbar-brand fa fa-university" href="#">&nbsp;Codo</a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav mr-auto">
-      <li *ngIf="isPatient()" class="nav-item">
-        <a class="nav-link fa fa-user" [routerLink]="['/', 'patient', getUsername()]" routerLinkActive="active"
-          [ngbTooltip]="getUsername()">&nbsp;Patient</a>
-      </li>
-      <li *ngIf="isDoctor()" class="nav-item">
-        <a class="nav-link fa fa-user-md" [routerLink]="['/', 'doctor', getUsername()]" routerLinkActive="active"
-          [ngbTooltip]="getUsername()">&nbsp;Doctor</a>
-      </li>
-      <li *ngIf="isAdmin()" class="nav-item">
-        <a class="nav-link fa fa-user-circle" [routerLink]="['/', 'admin', getUsername()]" routerLinkActive="active"
-          [ngbTooltip]="getUsername()">&nbsp;Admin</a>
-      </li>
-    </ul>
-    <ul class="navbar-nav ml-auto">
-      <li class="nav-item">
-        <a class="nav-link fa fa-sign-in" *ngIf="!authService.loggedIn()" routerLink="/login"
-          routerLinkActive="active">&nbsp;Login</a>
-        <a class="nav-link fa fa-sign-out mr-2" style="cursor: pointer" *ngIf="authService.loggedIn()"
-          (click)="logoutUser()">
-          Logout
-        </a>
-      </li>
-    </ul>
-  </div>
-</nav>
-<div class="container">
-  <router-outlet></router-outlet>
-</div> -->
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+<!-- NAVBAR -->
+<nav *ngIf="authService.loggedIn()" class="navbar navbar-expand-lg navbar-dark px-3">
   <div class="container-fluid">
     <a class="navbar-brand" href="#">
-      <i class="fa fa-university"></i>&nbsp;Codo
+      Codonist
     </a>
 
-    <!-- Mobile Toggle Button -->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Navbar Content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+    <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <!-- Patient -->
         <li *ngIf="isPatient()" class="nav-item">
           <a class="nav-link" [routerLink]="['/', 'patient', getUsername()]" routerLinkActive="active"
-            [ngbTooltip]="getUsername()">
+             [ngbTooltip]="getUsername()">
             <i class="fa fa-user"></i>&nbsp;<span class="d-none d-sm-inline">Patient</span>
           </a>
         </li>
+
+        <!-- Doctor -->
         <li *ngIf="isDoctor()" class="nav-item">
           <a class="nav-link" [routerLink]="['/', 'doctor', getUsername()]" routerLinkActive="active"
-            [ngbTooltip]="getUsername()">
+             [ngbTooltip]="getUsername()">
             <i class="fa fa-user-md"></i>&nbsp;<span class="d-none d-sm-inline">Doctor</span>
           </a>
         </li>
+
+        <!-- Admin -->
         <li *ngIf="isAdmin()" class="nav-item">
           <a class="nav-link" [routerLink]="['/', 'admin', getUsername()]" routerLinkActive="active"
-            [ngbTooltip]="getUsername()">
+             [ngbTooltip]="getUsername()">
             <i class="fa fa-user-circle"></i>&nbsp;<span class="d-none d-sm-inline">Admin</span>
           </a>
         </li>
       </ul>
 
+      <!-- Auth Links -->
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link" *ngIf="!authService.loggedIn()" routerLink="/login" routerLinkActive="active">
+          <a *ngIf="!authService.loggedIn()" class="nav-link" routerLink="/login" routerLinkActive="active">
             <i class="fa fa-sign-in"></i>&nbsp;<span class="d-none d-sm-inline">Login</span>
           </a>
-          <a class="nav-link" style="cursor: pointer" *ngIf="authService.loggedIn()" (click)="logoutUser()">
+          <a *ngIf="authService.loggedIn()" class="nav-link" style="cursor: pointer" (click)="logoutUser()">
             <i class="fa fa-sign-out"></i>&nbsp;<span class="d-none d-sm-inline">Logout</span>
           </a>
         </li>
@@ -85,6 +52,100 @@
   </div>
 </nav>
 
-<div class="container-fluid px-0">
-  <router-outlet></router-outlet>
+<!-- SIDEBAR + MAIN CONTENT -->
+<div class="layout-wrapper d-flex">
+
+  <!-- SIDEBAR -->
+  <div *ngIf="authService.loggedIn()" class="sidebar text-white">
+
+    <!-- Admin Sidebar -->
+    <ng-container *ngIf="isAdmin()">
+      <a routerLink="/admin/hosp1admin" class="text-white d-block my-2">
+        <i class="fa fa-hospital-o"></i> Dashboard
+      </a>
+      <a routerLink="/patient/edit/new" class="text-white d-block my-2">
+        <i class="fa fa-plus"></i> Create Patient
+      </a>
+      <a routerLink="/doctor/register" class="text-white d-block my-2">
+        <i class="fa fa-plus"></i> Create Doctor
+      </a>
+    </ng-container>
+
+    <!-- Doctor Sidebar -->
+    <ng-container *ngIf="isDoctor()">
+      <a [routerLink]="['/doctor', getUsername()]" class="text-white d-block my-2">
+        <i class="fa fa-user-md"></i> Dashboard
+      </a>
+      <a [routerLink]="['/doctor', getUsername(), 'patients']" class="text-white d-block my-2">
+        <i class="fa fa-users"></i> View Patients
+      </a>
+    </ng-container>
+
+    <!-- Patient Sidebar -->
+    <ng-container *ngIf="isPatient()">
+      <a [routerLink]="['/patient', getUsername()]" class="text-white d-block my-2">
+        <i class="fa fa-user"></i> My Profile
+      </a>
+      <a [routerLink]="['/patient/edit', getUsername()]" class="text-white d-block my-2">
+        <i class="fa fa-edit"></i> Edit Personal Details
+      </a>
+      <a [routerLink]="['/patient', getUsername(), 'doctors', 'list']" class="text-white d-block my-2">
+        <i class="fa fa-user-md"></i> View Doctors
+      </a>
+      <a [routerLink]="['/patient', getUsername(), 'history']" class="text-white d-block my-2">
+        <i class="fa fa-history"></i> View History
+      </a>
+    </ng-container>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content flex-grow-1 p-3">
+    <router-outlet></router-outlet>
+  </div>
 </div>
+
+<!-- STYLES -->
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  .layout-wrapper {
+    min-height: 100vh;
+  }
+
+  .navbar {
+    background-color: #4b57dc;
+  }
+
+  .sidebar {
+    width: 240px;
+    min-height: calc(100vh - 56px);
+    position: sticky;
+    top: 0;
+    background-color: #4b57dc;
+    padding: 0 0 0 5px;
+  }
+
+  .sidebar > a {
+    font-size: 18px;
+    padding: 10px 26px;
+  }
+
+  .sidebar > a:hover {
+    background: #e7e9f7;
+    color: black !important;
+    padding: 10px 26px;
+    border-radius: 15px 0 0 15px;
+    text-decoration: none;
+    transition: 0.5s;
+  }
+
+  .main-content {
+    overflow-x: hidden;
+    background-color: #4953c421;
+    width: 100%;
+  }
+</style>

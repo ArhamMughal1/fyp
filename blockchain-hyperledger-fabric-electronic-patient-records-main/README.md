@@ -15,7 +15,7 @@ After successul installation of application, the login details for each user as 
 
 Role | Username | password
 --- | --- | --- 
-Admin | hosp1admin | hosp1lithium
+Admin | hosp1admin | hosp1lithiu
 Admin | hosp2admin | hosp2lithium
 Patient | PID0 | PID0
 Patient | PID1 | PID1

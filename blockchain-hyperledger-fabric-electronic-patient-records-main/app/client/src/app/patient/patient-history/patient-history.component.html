@@ -1,50 +1,3 @@
-<!-- <app-toolbar text="Patient History">
-  <app-toolbar-button text="Refresh" icon="refresh" (click)="refresh()"></app-toolbar-button>
-</app-toolbar>
-<br><br><br>
-
-<div class="sidebar-layout-bottom-row p-3 container-fluid">
-  <p>History of a patient.</p>
-  <div class="table-responsive-lg">
-    <table class="table table-hover">
-      <thead class="thread-light">
-        <tr>
-          <th *ngFor="let column of headerNames" scope="col">
-            {{column.displayName}}
-          </th>
-        </tr>
-      </thead>
-      <tbody> -->
-<!--<tr *ngFor="let singleRecord of [patientRecordHistory]">
-          <td *ngFor="let columnName of headerNames">
-            {{singleRecord[columnName.keyName]}}
-          </td>
-        </tr>-->
-<!-- <tr *ngFor="let singleRecord of patientRecordHistoryObs$ | async">
-          <td>{{convertToDate(singleRecord.Timestamp)}}</td>
-          <td>{{singleRecord.changedBy}}</td>
-          <td>{{singleRecord.firstName}}</td>
-          <td>{{singleRecord.lastName}}</td>
-          <td>{{singleRecord.age}}</td>
-          <td>{{singleRecord.bloodGroup}}</td>
-          <ng-container *ngIf="isPatient()">
-            <td>{{singleRecord.address}}</td>
-            <td>{{singleRecord.phoneNumber}}</td>
-            <td>{{singleRecord.emergPhoneNumber}}</td>
-          </ng-container>
-          <td>{{singleRecord.allergies}}</td>
-          <td>{{singleRecord.diagnosis}}</td>
-          <td>{{singleRecord.symptoms}}</td>
-          <td>{{singleRecord.treatment}}</td>
-          <td>{{singleRecord.followUp}}</td>
-        </tr>
-      </tbody>
-    </table>
-    <span>Total count: {{(patientRecordHistoryObs$ | async)?.length}}</span>
-  </div>
-</div> -->
-
-
 <app-toolbar text="Patient History">
   <app-toolbar-button text="Refresh" icon="refresh" (click)="refresh()"></app-toolbar-button>
 </app-toolbar>
@@ -56,49 +9,51 @@
     </div>
   </div>
 
-  <div class="table-responsive">
-    <table class="table table-hover">
-      <thead class="thead-light">
-        <tr>
-          <th *ngFor="let column of headerNames" scope="col">
-            {{column.displayName}}
-          </th>
-        </tr>
+  <div class="table-responsive bg-white p-3 rounded shadow-sm" style="border-radius: 16px;">
+    <table class="table table-hover mb-0">
+      <thead style="background-color: #ffffff;">
+      <tr>
+        <th *ngFor="let column of headerNames" scope="col">
+          {{column.displayName}}
+        </th>
+      </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let singleRecord of patientRecordHistoryObs$ | async">
-          <td attr.data-label="{{headerNames[0].displayName}}">{{convertToDate(singleRecord.Timestamp)}}</td>
-          <td attr.data-label="{{headerNames[1].displayName}}">{{singleRecord.changedBy}}</td>
-          <td attr.data-label="{{headerNames[2].displayName}}">{{singleRecord.firstName}}</td>
-          <td attr.data-label="{{headerNames[3].displayName}}">{{singleRecord.lastName}}</td>
-          <td attr.data-label="{{headerNames[4].displayName}}">{{singleRecord.age}}</td>
-          <td attr.data-label="{{headerNames[5].displayName}}">{{singleRecord.bloodGroup}}</td>
+      <tr *ngFor="let singleRecord of patientRecordHistoryObs$ | async">
+        <td attr.data-label="{{headerNames[0].displayName}}">{{convertToDate(singleRecord.Timestamp)}}</td>
+        <td attr.data-label="{{headerNames[1].displayName}}">{{singleRecord.changedBy}}</td>
+        <td attr.data-label="{{headerNames[2].displayName}}">{{singleRecord.firstName}}</td>
+        <td attr.data-label="{{headerNames[3].displayName}}">{{singleRecord.lastName}}</td>
+        <td attr.data-label="{{headerNames[4].displayName}}">{{singleRecord.age}}</td>
+        <td attr.data-label="{{headerNames[5].displayName}}">{{singleRecord.bloodGroup}}</td>
 
-          <ng-container *ngIf="isPatient()">
-            <td attr.data-label="{{headerNames[6].displayName}}">{{singleRecord.address}}</td>
-            <td attr.data-label="{{headerNames[7].displayName}}">{{singleRecord.phoneNumber}}</td>
-            <td attr.data-label="{{headerNames[8].displayName}}">{{singleRecord.emergPhoneNumber}}</td>
-          </ng-container>
+        <ng-container *ngIf="isPatient()">
+          <td attr.data-label="{{headerNames[6].displayName}}">{{singleRecord.address}}</td>
+          <td attr.data-label="{{headerNames[7].displayName}}">{{singleRecord.phoneNumber}}</td>
+          <td attr.data-label="{{headerNames[8].displayName}}">{{singleRecord.emergPhoneNumber}}</td>
+        </ng-container>
 
-          <td attr.data-label="{{isPatient() ? headerNames[9].displayName : headerNames[6].displayName}}">
-            {{singleRecord.allergies}}
-          </td>
-          <td attr.data-label="{{isPatient() ? headerNames[10].displayName : headerNames[7].displayName}}">
-            {{singleRecord.diagnosis}}
-          </td>
-          <td attr.data-label="{{isPatient() ? headerNames[11].displayName : headerNames[8].displayName}}">
-            {{singleRecord.symptoms}}
-          </td>
-          <td attr.data-label="{{isPatient() ? headerNames[12].displayName : headerNames[9].displayName}}">
-            {{singleRecord.treatment}}
-          </td>
-          <td attr.data-label="{{isPatient() ? headerNames[13].displayName : headerNames[10].displayName}}">
-            {{singleRecord.followUp}}
-          </td>
-        </tr>
+        <td attr.data-label="{{isPatient() ? headerNames[9].displayName : headerNames[6].displayName}}">
+          {{ singleRecord.allergies ? 'Yes' : 'No' }}
+        </td>
+
+        <td attr.data-label="{{isPatient() ? headerNames[10].displayName : headerNames[7].displayName}}">
+          {{singleRecord.diagnosis}}
+        </td>
+        <td attr.data-label="{{isPatient() ? headerNames[11].displayName : headerNames[8].displayName}}">
+          {{singleRecord.symptoms}}
+        </td>
+        <td attr.data-label="{{isPatient() ? headerNames[12].displayName : headerNames[9].displayName}}">
+          {{singleRecord.treatment}}
+        </td>
+        <td attr.data-label="{{isPatient() ? headerNames[13].displayName : headerNames[10].displayName}}">
+          {{singleRecord.followUp}}
+        </td>
+      </tr>
       </tbody>
     </table>
-    <div class="row">
+
+    <div class="row mt-2">
       <div class="col-12">
         <span>Total count: {{(patientRecordHistoryObs$ | async)?.length}}</span>
       </div>

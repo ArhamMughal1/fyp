@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class DoctorService {
 
-  private doctorURL = 'https://ms29f40c-3001.inc1.devtunnels.ms/doctors';
+  private doctorURL = 'http://localhost:3001/doctors';
 
   constructor(private http: HttpClient) { }
 

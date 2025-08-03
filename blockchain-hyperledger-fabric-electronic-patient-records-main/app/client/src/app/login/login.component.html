@@ -4,14 +4,14 @@
       <span class="anchor" id="formLogin"></span>
 
       <!-- form card login -->
-      <div class="card rounded-0">
+      <div class="card rounded">
         <div class="card-header">
           <h3 class="mb-0">Login</h3>
         </div>
         <div class="card-body">
           <form #loginForm="ngForm" class="form">
             <div class="form-group">
-              <label for="role">Role</label>
+              <label for="role" required>Role <span class="required-star">*</span></label>
               <select name="role" class="form-control rounded-1" required placeholder="Select a user role"
                 [(ngModel)]="role" (ngModelChange)="roleChanged()">
                 <option value="admin">Admin</option>
@@ -20,7 +20,7 @@
               </select>
             </div>
             <div class="form-group mt-3" *ngIf="showHospList">
-              <label for="hospitalName">Hospital</label>
+              <label for="hospitalName">Hospital <span class="required-star">*</span></label>
               <select name="hospital" class="form-control rounded-1" required placeholder="Select a hospital you belong"
                 [(ngModel)]="hospitalId">
                 <option value="1">Hospital 1</option>
@@ -29,12 +29,12 @@
               </select>
             </div>
             <div class="form-group mt-3">
-              <label for="name">Username</label>
+              <label for="name">Username <span class="required-star">*</span></label>
               <input type="text" name="username" class="form-control rounded-1" required
                 [(ngModel)]="username">
             </div>
             <div class="form-group mt-3">
-              <label for="password">Password</label>
+              <label for="password">Password <span class="required-star">*</span></label>
               <input type="password" name="password" class="form-control rounded-1" required
                 [(ngModel)]="pwd">
             </div>
@@ -49,10 +49,15 @@
                 Create new password
               </button>
             </ng-container>
-            <button *ngIf="!createNewPwd" type="button" class="btn btn-success float-right mt-2" [disabled]="loginForm.invalid"
+
+            <button *ngIf="!createNewPwd" type="button" class="btn btn-login float-right mt-2" [disabled]="loginForm.invalid"
                     (click)="loginUser()">
               Login
             </button>
+            <a href="http://nayalclinics.codonist.com/" target="_blank" class="btn btn-login float-right mt-2">
+              Sign Consent
+            </a>
+
           </form>
         </div>
         <!--/card-block-->
@@ -84,3 +89,24 @@
     <button type="button" class="btn btn-outline-dark" (click)="dismiss('Cancel click')">Cancel</button>
   </div>
 </ng-template>
+<style>
+  .card:hover{
+    box-shadow: 0 0 10px 10px #8888883d;
+    transition: 0.5s;
+  }
+  .btn-login{
+    border: none;
+    padding: 10px;
+    background-color: transparent;
+  }
+  .btn-login:hover{
+    background-color: #c0c4ffba;
+    padding: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+  }
+  .required-star{
+    color: red;
+  }
+
+</style>
